@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Recargos – Analistas SOC</title>
+  <link rel="stylesheet" href="styles.css"/>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container">
+      <h1>Calculadora de Recargos</h1>
+      <span class="subtitle">SOC · Turnos · 2025</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card controls">
+      <div class="control">
+        <label>Archivo Excel</label>
+        <input id="file" type="file" accept=".xlsx,.xls"/>
+      </div>
+      <div class="control">
+        <label>Mes (hoja)</label>
+        <select id="sheet"></select>
+      </div>
+      <div class="control">
+        <label>Analista</label>
+        <select id="analyst"></select>
+      </div>
+      <div class="control end">
+        <button id="calc" disabled>Calcular</button>
+      </div>
+    </section>
+
+    <section id="summary" class="card metrics" style="display:none;">
+      <div class="metric">
+        <div class="label">Días con recargo nocturno</div>
+        <div id="m_days" class="value">–</div>
+      </div>
+      <div class="metric">
+        <div class="label">Horas recargo nocturno</div>
+        <div id="m_rn" class="value">–</div>
+      </div>
+      <div class="metric">
+        <div class="label">Horas domingos/festivos (diurnas)</div>
+        <div id="m_hf" class="value">–</div>
+      </div>
+      <div class="metric">
+        <div class="label">Horas recargo nocturno festivo</div>
+        <div id="m_rnf" class="value">–</div>
+      </div>
+      <div class="metric">
+        <div class="label">Horas extra (sumatoria mensual)</div>
+        <div id="m_ot" class="value">–</div>
+      </div>
+    </section>
+
+    <section id="grid" class="card" style="display:none;">
+      <h2 class="section-title">Malla de turnos</h2>
+      <div id="shiftGrid" class="grid"></div>
+      <div class="legend">
+        <span class="pill day">Día</span>
+        <span class="pill morning">Mañana</span>
+        <span class="pill afternoon">Tarde</span>
+        <span class="pill night">Noche</span>
+        <span class="pill off">Descanso</span>
+        <span class="pill hol">Dom/Fest</span>
+      </div>
+    </section>
+
+    <section id="detail" class="card" style="display:none;">
+      <h2 class="section-title">Detalle por día</h2>
+      <div id="detailTable"></div>
+    </section>
+
+    <section id="overtime" class="card" style="display:none;">
+      <h2 class="section-title">Detalle horas extra por semana (lun–dom)</h2>
+      <div id="otTable"></div>
+      <p class="muted">Cálculo de horas extra por <strong>inicio de turno</strong>: Mañana/Tarde = 8h al mismo día; Noche = 8h al día en que inicia. (Los recargos siguen 2h/6h por día).</p>
+    </section>
+  </main>
+
+  <footer class="foot container">
+    <small>Hecho para tu equipo · corre local · 100% HTML/JS</small>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
